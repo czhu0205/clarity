@@ -1,0 +1,26 @@
+{
+  "best_model_name": "xgboost",
+  "feature_names": [
+    "sub_count",
+    "video_count",
+    "view_count",
+    "description_len",
+    "uploads_per_month",
+    "channel_age_days",
+    "topic_count",
+    "avg_video_duration",
+    "avg_view_count_recent",
+    "avg_like_count_recent",
+    "avg_comment_count_recent",
+    "engagement_rate",
+    "hd_ratio",
+    "caption_ratio",
+    "views_to_comments",
+    "views_to_likes",
+    "comments_to_likes",
+    "videos_per_day",
+    "views_per_video",
+    "subs_per_video",
+    "views_per_sub"
+  ]
+}

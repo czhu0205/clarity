@@ -1,0 +1,8 @@
+{
+  "runtime": "deno",
+  "entrypoint": "index.ts",
+  "name": "labeler-stats",
+  "exclude": [
+    "README.md"
+  ]
+}

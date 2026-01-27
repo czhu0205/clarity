@@ -1,0 +1,13 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.7,<3.0
+supabase>=2.4.0
+python-dotenv>=1.0
+numpy>=1.26
+pandas>=2.2
+scikit-learn==1.7.2
+joblib==1.4.2
+requests>=2.31.0
+isodate>=0.6.1
+xgboost>=2.1.4
+

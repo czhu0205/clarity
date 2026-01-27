@@ -1,0 +1,633 @@
+[data-theme="light"] {
+  --bg-color: #fff;
+  --text-color: #222;
+  --accent-color: #06c;
+  --link-color: #06c;
+  --toggle-bg: #ccc;
+  --toggle-checked-bg: #06c;
+  --card-bg: #fff;
+  --border-color: #e0e0e0;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1e1e1e;
+  --text-color: #f5f5f5;
+  --accent-color: #06c;
+  --link-color: #06c;
+  --toggle-bg: #555;
+  --toggle-checked-bg: #06c;
+  --card-bg: #2a2a2a;
+  --border-color: #444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--bg-color);
+  min-width: 320px;
+  max-width: 400px;
+  padding: 0;
+  color: var(--text-color);
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin-bottom: 8px; */
+}
+
+.header-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+/* Main Visual */
+.main-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0;
+}
+
+/* Toggle Button */
+.toggle-button {
+  width: 140px;
+  height: 140px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+}
+
+.toggle-button:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.toggle-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease, border-color 0.3s ease;
+  /* OFF State - Foggy, Pale Blue */
+  background: #c9d7ef;
+  border: 2px solid #a0c4e8;
+  filter: blur(0);
+  box-shadow: none;
+}
+
+/* Ripple Effect (Water Ripple from Center) */
+.ripple-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+/* Shield Icon Container */
+.shield-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shield-icon {
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: #ffffff; /* White outline */
+  stroke-width: 2;
+  position: relative;
+  z-index: 2;
+}
+
+/* White outline — animate using clipPath to drain/fill */
+.shield-outline {
+  opacity: 0.5; /* Dim in OFF state */
+  /* filter: blur(0.5px); Slightly blurred in OFF state */
+  clip-path: inset(0 0 0 0); /* visible (filled) by default in OFF state */
+  transition: clip-path 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Blue filled part — always visible when ON */
+.shield-fill {
+  fill: #4e7fff;
+  clip-path: inset(100% 0 0 0); /* hidden (drained) by default */
+  transition: clip-path 0.3s ease;
+}
+
+/* Wave Animation */
+.wave-animation {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 45%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 100%
+  );
+  clip-path: path("M12 2L4 5V11C4 16.55 7.16 21.74 12 23C16.84 21.74 20 16.55 20 11V5L12 2Z");
+  opacity: 0;
+  animation: wave 4s ease-in-out infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Subtle tiny wave animation inside shield (very slow, non-distracting) */
+@keyframes wave {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0) scaleY(1);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translateX(-50%) translateY(-1px) scaleY(1.01);
+    opacity: 0.12;
+  }
+}
+
+/* ON State (Bright, Clear, Saturated Blue) */
+.toggle-button.active .toggle-circle {
+  background: #5d8dff;
+  border: 2px solid #0052a3;
+  filter: blur(0);
+  /* Subtle glowing halo (2-4px) */
+  box-shadow: 0 0 10px rgba(66, 120, 255, 0.6);
+}
+
+/* ON State - Shield (White Outline Drains, Blue Fill Shows) */
+.toggle-button.active .shield-icon {
+  stroke: #ffffff;
+}
+
+/* White outline drains (disappears) when ON */
+.toggle-button.active .shield-outline {
+  clip-path: inset(100% 0 0 0); /* White outline drains from bottom to top */
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Blue fill appears when ON */
+.toggle-button.active .shield-fill {
+  clip-path: inset(0 0 0 0);
+  fill: #4e7fff;
+}
+
+.toggle-button.active .wave-animation {
+  opacity: 1;
+}
+
+/* ON Transition Animations (In Order) - Going to bright clear state */
+/* Step 2: Water ripple effect from center (150-250ms, single ripple) */
+.toggle-button.turning-on .ripple-effect {
+  animation: rippleExpand 0.45s ease-out;
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* Step 3: White outline drains and blue fill appears (200-300ms, smooth easing) */
+.toggle-button.turning-on .shield-outline {
+  clip-path: inset(100% 0 0 0); /* White outline drains from bottom to top */
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.toggle-button.turning-on .shield-fill {
+  clip-path: inset(0 0 0 0); /* Blue fill appears */
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+/* OFF Transition - Going back to foggy state */
+/* Step 1: Blue fill drains and white outline fills back in */
+.toggle-button.turning-off .shield-fill {
+  clip-path: inset(100% 0 0 0); /* Blue fill drains */
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-button.turning-off .shield-outline {
+  clip-path: inset(0 0 0 0); /* White outline fills back in from bottom to top */
+  transition: clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Step 2: Circle loses glow and desaturates */
+.toggle-button.turning-off .toggle-circle {
+  transition: background 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease, border-color 0.3s ease;
+  box-shadow: none;
+}
+
+.toggle-button.turning-off .shield-icon {
+  transition: stroke 0.3s ease;
+}
+
+.toggle-button.turning-off .shield-outline {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover Effects */
+.toggle-button:hover .toggle-circle {
+  transform: scale(1.05);
+}
+
+.toggle-button:active .toggle-circle {
+  transform: scale(0.98);
+}
+
+/* Description */
+.description {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-color);
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-text {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--text-color);
+}
+
+.card-description {
+  font-size: 13px;
+  margin: 0;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.card-label {
+  font-size: 13px;
+  margin: 0 0 4px 0;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.blocked-card {
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.blocked-count {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--text-color);
+  line-height: 1;
+}
+
+.blocked-label {
+  font-size: 14px;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+/* Labeler Button */
+.labeler-button {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  font-family: inherit;
+  margin-top: 4px;
+}
+
+.labeler-button:hover {
+  background-color: #0052a3;
+  transform: translateY(-1px);
+}
+
+.labeler-button:active {
+  transform: translateY(0);
+}
+
+.stats-icon {
+  font-size: 24px;
+  opacity: 0.6;
+}
+
+/* Toggle Switch Styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--toggle-bg);
+  transition: 0.3s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--toggle-checked-bg);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Action Button */
+.action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.action-button:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+.button-icon {
+  font-size: 16px;
+}
+
+/* Statistics Link */
+.statistics-link {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: var(--accent-color);
+  text-decoration: none;
+  padding: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.statistics-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+  margin-top: 8px;
+  padding: 16px;
+  background-color: var(--accent-color);
+  border-radius: 8px;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #fff;
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer-link:hover {
+  opacity: 0.9;
+}
+
+/* ===== Voting Section ===== */
+.voting-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.voting-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.voting-label {
+  font-size: 12px;
+  color: var(--text-color);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.channel-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voting-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.vote-btn {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.vote-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vote-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vote-btn.loading {
+  opacity: 0.7;
+}
+
+.vote-ai:hover:not(:disabled) {
+  background: #ff5449;
+  border-color: #ff5449;
+  color: #fff;
+}
+
+.vote-human:hover:not(:disabled) {
+  background: #4caf50;
+  border-color: #4caf50;
+  color: #fff;
+}
+
+.vote-icon {
+  font-size: 16px;
+}
+
+.voting-result {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.result-message {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.result-message.voted-ai {
+  color: #ff5449;
+}
+
+.result-message.voted-human {
+  color: #4caf50;
+}
+
+.result-message.error {
+  color: #ff5449;
+}
+
+.consensus-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.consensus-bar {
+  display: block;
+  height: 6px;
+  background: #4caf50;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ai-bar {
+  display: block;
+  height: 100%;
+  background: #ff5449;
+  transition: width 0.3s ease;
+}
+
+.consensus-text {
+  font-size: 11px;
+  color: var(--text-color);
+  opacity: 0.7;
+}

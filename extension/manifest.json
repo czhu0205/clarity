@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Clarity: Hide AI Videos on YouTube",
+  "version": "2.0.0",
+  "description": "Automatically hides AI videos from your YouTube feed.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["src/scripts/content_script.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["src/scripts/seed.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["src/scripts/inject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/scripts/youtube_enqueue.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Clarity Options",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/16.png",
+      "48": "assets/icons/48.png",
+      "128": "assets/icons/128.png"
+    }
+  },
+  "permissions": ["storage", "contextMenus", "scripting"],
+  "host_permissions": [
+    "https://*.up.railway.app/*",
+    "https://*.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "src/scripts/background.js"
+  },
+  "icons": {
+    "16": "assets/icons/16.png",
+    "48": "assets/icons/48.png",
+    "128": "assets/icons/128.png"
+  },
+  "homepage_url": "https://github.com/icar1an/clarity"
+}
